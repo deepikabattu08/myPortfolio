@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Deepu's Space" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <title>Deepu's Space ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Pacifico&family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="avatar-wrap">
+        <div class="sidebar-avatar">👩🏻‍💻</div>
+      </div>
+      <p class="sidebar-greeting">Hi, <strong>Deepu!</strong> 👋</p>
+      <p class="sidebar-tagline">Code &amp; Craft</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="notes">
+        <i class="fa-solid fa-note-sticky"></i> <span>Notes</span>
+      </a>
+      <a href="#" class="nav-item" data-section="study">
+        <i class="fa-solid fa-book-open"></i> <span>Study Blog</span>
+      </a>
+      <a href="#" class="nav-item" data-section="planner">
+        <i class="fa-solid fa-calendar-check"></i> <span>Planner</span>
+      </a>
+      <a href="#" class="nav-item" data-section="reminders">
+        <i class="fa-solid fa-bell"></i> <span>Reminders</span>
+        <span class="badge" id="reminderBadge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-section="reading">
+        <i class="fa-solid fa-bookmark"></i> <span>Reading List</span>
+      </a>
+      <a href="#" class="nav-item" data-section="gallery">
+        <i class="fa-solid fa-palette"></i> <span>Art Gallery</span>
+      </a>
+      <a href="#" class="nav-item" data-section="about">
+        <i class="fa-solid fa-user-astronaut"></i> <span>About Me</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile sidebar backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+  <!-- Mobile toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="section-title" id="sectionTitle">Dashboard</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search anything..." id="globalSearch" />
+        </div>
+        <button class="icon-btn" onclick="showSection('reminders')">
+          <i class="fa-solid fa-bell"></i>
+          <span class="dot-badge" id="notifDot"></span>
+        </button>
+        <div class="topbar-avatar">👩🏻‍💻</div>
+      </div>
+    </header>
+
+    <!-- ========== DASHBOARD SECTION ========== -->
+    <section class="section active" id="sec-dashboard">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h1 id="heroGreeting">Good Morning, Deepu! ☀️</h1>
+          <p>Code &amp; Craft — A Developer's Creative World</p>
+          <button class="btn-primary" onclick="showSection('notes')">
+            <i class="fa-solid fa-plus"></i> New Note
+          </button>
+        </div>
+        <div class="hero-illo">🧶</div>
+      </div>
+
+      <!-- Quick stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-purple">
+          <div class="stat-icon"><i class="fa-solid fa-note-sticky"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Notes</span>
+            <span class="stat-num" id="statNotes">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-pink">
+          <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Tasks Done</span>
+            <span class="stat-num" id="statTasksDone">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-yellow">
+          <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Study Entries</span>
+            <span class="stat-num" id="statStudy">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-icon"><i class="fa-solid fa-image"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Gallery Items</span>
+            <span class="stat-num" id="statGallery">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick access grid -->
+      <div class="quick-grid">
+        <div class="quick-panel">
+          <div class="panel-header">
+            <h3>📅 This Week's Tasks</h3>
+            <button class="link-btn" onclick="showSection('planner')">See All</button>
+          </div>
+          <div id="dashTasksPreview" class="task-preview-list">
+            <p class="empty-state">No tasks yet — <span class="link-inline" onclick="showSection('planner')">add some!</span></p>
+          </div>
+        </div>
+
+        <div class="quick-panel">
+          <div class="panel-header">
+            <h3>🔔 Reminders</h3>
+            <button class="link-btn" onclick="showSection('reminders')">See All</button>
+          </div>
+          <div id="dashRemindersPreview" class="reminder-preview-list">
+            <p class="empty-state">No reminders — <span class="link-inline" onclick="showSection('reminders')">add one!</span></p>
+          </div>
+        </div>
+
+        <div class="quick-panel">
+          <div class="panel-header">
+            <h3>📝 Recent Notes</h3>
+            <button class="link-btn" onclick="showSection('notes')">See All</button>
+          </div>
+          <div id="dashNotesPreview" class="notes-preview-list">
+            <p class="empty-state">No notes yet — <span class="link-inline" onclick="showSection('notes')">write one!</span></p>
+          </div>
+        </div>
+
+        <div class="quick-panel">
+          <div class="panel-header">
+            <h3>📖 Reading List</h3>
+            <button class="link-btn" onclick="showSection('reading')">See All</button>
+          </div>
+          <div id="dashReadingPreview" class="reading-preview-list">
+            <p class="empty-state">Nothing saved yet — <span class="link-inline" onclick="showSection('reading')">add a read!</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discover banner -->
+      <div class="discover-banner">
+        <span class="banner-star">⭐</span>
+        <div>
+          <strong>Your creative corner is waiting!</strong>
+          <p>Upload your crochet work, paintings &amp; mosaic art to your gallery.</p>
+        </div>
+        <button class="btn-primary-sm" onclick="showSection('gallery')">Open Gallery</button>
+      </div>
+    </section>
+
+    <!-- ========== NOTES SECTION ========== -->
+    <section class="section" id="sec-notes">
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <button class="btn-primary" onclick="openNoteModal()">
+            <i class="fa-solid fa-plus"></i> New Note
+          </button>
+        </div>
+        <div class="toolbar-right">
+          <select id="notesFilter" onchange="renderNotes()" class="filter-select">
+            <option value="all">All Colors</option>
+            <option value="purple">💜 Purple</option>
+            <option value="pink">🩷 Pink</option>
+            <option value="yellow">💛 Yellow</option>
+            <option value="blue">💙 Blue</option>
+            <option value="green">💚 Green</option>
+            <option value="peach">🧡 Peach</option>
+          </select>
+        </div>
+      </div>
+      <div class="notes-grid" id="notesGrid">
+        <p class="empty-state-center">No notes yet. Hit <strong>+ New Note</strong> to start! ✨</p>
+      </div>
+    </section>
+
+    <!-- ========== STUDY BLOG SECTION ========== -->
+    <section class="section" id="sec-study">
+      <div class="section-toolbar">
+        <button class="btn-primary" onclick="openStudyModal()">
+          <i class="fa-solid fa-plus"></i> New Study Entry
+        </button>
+      </div>
+      <div class="study-list" id="studyList">
+        <p class="empty-state-center">No study entries yet. What did you learn today? 📚</p>
+      </div>
+    </section>
+
+    <!-- ========== PLANNER SECTION ========== -->
+    <section class="section" id="sec-planner">
+      <div class="planner-tabs">
+        <button class="tab-btn active" data-week="this" onclick="switchWeek('this', this)">This Week</button>
+        <button class="tab-btn" data-week="next" onclick="switchWeek('next', this)">Next Week</button>
+      </div>
+      <div class="section-toolbar" style="margin-top:16px;">
+        <button class="btn-primary" onclick="openTaskModal()">
+          <i class="fa-solid fa-plus"></i> Add Task
+        </button>
+      </div>
+      <div class="planner-board" id="plannerBoard"></div>
+    </section>
+
+    <!-- ========== REMINDERS SECTION ========== -->
+    <section class="section" id="sec-reminders">
+      <div class="section-toolbar">
+        <button class="btn-primary" onclick="openReminderModal()">
+          <i class="fa-solid fa-plus"></i> Add Reminder
+        </button>
+      </div>
+      <div class="reminders-list" id="remindersList">
+        <p class="empty-state-center">No reminders set. Stay on top of things! 🔔</p>
+      </div>
+    </section>
+
+    <!-- ========== READING LIST SECTION ========== -->
+    <section class="section" id="sec-reading">
+      <div class="section-toolbar">
+        <button class="btn-primary" onclick="openReadingModal()">
+          <i class="fa-solid fa-plus"></i> Add to Reading List
+        </button>
+        <select id="readingFilter" onchange="renderReading()" class="filter-select">
+          <option value="all">All</option>
+          <option value="article">Articles</option>
+          <option value="book">Books</option>
+          <option value="video">Videos</option>
+          <option value="course">Courses</option>
+        </select>
+      </div>
+      <div class="reading-grid" id="readingGrid">
+        <p class="empty-state-center">Your reading list is empty. Save something inspiring! 📖</p>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY SECTION ========== -->
+    <section class="section" id="sec-gallery">
+      <div class="section-toolbar">
+        <button class="btn-primary" onclick="openGalleryModal()">
+          <i class="fa-solid fa-plus"></i> Add Artwork
+        </button>
+        <select id="galleryFilter" onchange="renderGallery()" class="filter-select">
+          <option value="all">All Art</option>
+          <option value="crochet">🧶 Crochet</option>
+          <option value="painting">🎨 Painting</option>
+          <option value="mosaic">🪟 Mosaic</option>
+          <option value="embroidery">🪡 Embroidery</option>
+          <option value="other">✨ Other</option>
+        </select>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <p class="empty-state-center">Your art gallery is empty. Start adding your beautiful creations! 🎨</p>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section" id="sec-about">
+      <div class="about-hero">
+        <div class="about-avatar">👩🏻‍💻</div>
+        <div class="about-intro">
+          <h1>Hi, I'm Deepu! 👋</h1>
+          <h2 class="about-tagline">Code &amp; Craft — A Developer's Creative World</h2>
+          <p class="about-bio">
+            I'm a Full-Stack & Cloud Developer by day and a creative artist by heart. I work with Java, modern UI frameworks, and Azure/AKS cloud infrastructure. When I'm not coding, you'll find me crocheting, painting, creating mosaic art, or doing embroidery — because creativity doesn't stop at the screen. ✨
+          </p>
+          <div class="about-links">
+            <a href="#" class="about-badge purple"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="#" class="about-badge pink"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="#" class="about-badge blue"><i class="fa-solid fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skills-card">
+          <h3>💻 Tech Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag purple">Java</span>
+            <span class="skill-tag purple">Spring Boot</span>
+            <span class="skill-tag pink">React / HTML / CSS</span>
+            <span class="skill-tag pink">JavaScript</span>
+            <span class="skill-tag blue">Azure</span>
+            <span class="skill-tag blue">AKS (Kubernetes)</span>
+            <span class="skill-tag yellow">REST APIs</span>
+            <span class="skill-tag green">Git & CI/CD</span>
+            <span class="skill-tag peach">SQL / NoSQL</span>
+          </div>
+        </div>
+        <div class="skills-card">
+          <h3>🎨 Creative Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag purple">🧶 Crochet</span>
+            <span class="skill-tag pink">🎨 Painting</span>
+            <span class="skill-tag yellow">🪟 Mosaic Art</span>
+            <span class="skill-tag peach">🪡 Embroidery</span>
+            <span class="skill-tag green">✍️ Journaling</span>
+            <span class="skill-tag blue">📖 Reading</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <h3 class="section-sub-title">🚀 Projects</h3>
+        <div class="project-cards" id="projectCards">
+          <div class="project-card">
+            <div class="project-emoji">☁️</div>
+            <h4>Azure Cloud Portfolio</h4>
+            <p>Deployed and managed containerized apps using AKS and Azure DevOps pipelines.</p>
+            <div class="project-tags">
+              <span class="skill-tag blue">Azure</span>
+              <span class="skill-tag blue">AKS</span>
+              <span class="skill-tag yellow">Docker</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-emoji">☕</div>
+            <h4>Java REST API</h4>
+            <p>Built a full-featured REST API with Spring Boot, JWT auth, and PostgreSQL integration.</p>
+            <div class="project-tags">
+              <span class="skill-tag purple">Java</span>
+              <span class="skill-tag purple">Spring Boot</span>
+              <span class="skill-tag green">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-emoji">🎨</div>
+            <h4>This Personal Site</h4>
+            <p>A custom personal dashboard combining portfolio, notes, planner, and an art gallery.</p>
+            <div class="project-tags">
+              <span class="skill-tag pink">HTML/CSS</span>
+              <span class="skill-tag pink">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODALS ========== -->
+
+  <!-- Note Modal -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="noteModalTitle">New Note ✏️</h3>
+        <button class="modal-close" onclick="closeModal('noteModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="noteId" />
+        <input class="modal-input" type="text" id="noteTitle" placeholder="Note title..." />
+
+        <!-- Card background color -->
+        <div class="card-color-row">
+          <span class="picker-label">Card Color:</span>
+          <div class="color-options">
+            <button class="color-dot color-purple active" data-color="purple" onclick="selectNoteColor('purple', this)" title="Purple"></button>
+            <button class="color-dot color-pink"   data-color="pink"   onclick="selectNoteColor('pink', this)"   title="Pink"></button>
+            <button class="color-dot color-yellow" data-color="yellow" onclick="selectNoteColor('yellow', this)" title="Yellow"></button>
+            <button class="color-dot color-blue"   data-color="blue"   onclick="selectNoteColor('blue', this)"   title="Blue"></button>
+            <button class="color-dot color-green"  data-color="green"  onclick="selectNoteColor('green', this)"  title="Green"></button>
+            <button class="color-dot color-peach"  data-color="peach"  onclick="selectNoteColor('peach', this)"  title="Peach"></button>
+          </div>
+        </div>
+
+        <!-- Rich Text Toolbar -->
+        <div class="rte-toolbar" id="rteToolbar">
+          <!-- Format buttons -->
+          <div class="rte-group">
+            <button class="rte-btn" onmousedown="event.preventDefault(); rteCmd('bold')"         title="Bold"><b>B</b></button>
+            <button class="rte-btn" onmousedown="event.preventDefault(); rteCmd('italic')"       title="Italic"><em>I</em></button>
+            <button class="rte-btn" onmousedown="event.preventDefault(); rteCmd('underline')"    title="Underline"><u>U</u></button>
+            <button class="rte-btn" onmousedown="event.preventDefault(); rteCmd('strikeThrough')" title="Strike"><s>S</s></button>
+          </div>
+          <div class="rte-divider"></div>
+          <!-- Font family -->
+          <div class="rte-group">
+            <select class="rte-select" id="rteFontFamily" onchange="rteFontFamily(this.value)">
+              <option value="Poppins">Poppins</option>
+              <option value="Dancing Script">Dancing Script ✍️</option>
+              <option value="Caveat">Caveat 🖊️</option>
+              <option value="Pacifico">Pacifico 🎉</option>
+              <option value="Fredoka One">Fredoka 🎈</option>
+            </select>
+          </div>
+          <!-- Font size -->
+          <div class="rte-group">
+            <select class="rte-select" id="rteFontSize" onchange="rteFontSize(this.value)">
+              <option value="1">Tiny</option>
+              <option value="2">Small</option>
+              <option value="3" selected>Normal</option>
+              <option value="4">Large</option>
+              <option value="5">X-Large</option>
+              <option value="6">Huge</option>
+            </select>
+          </div>
+          <div class="rte-divider"></div>
+          <!-- Text colors -->
+          <div class="rte-group rte-colors">
+            <span class="rte-color-label">A</span>
+            <button class="tc-btn" style="background:#3d2b6b" onmousedown="event.preventDefault(); rteColor('#3d2b6b')" title="Dark Purple"></button>
+            <button class="tc-btn" style="background:#8b5cf6" onmousedown="event.preventDefault(); rteColor('#8b5cf6')" title="Purple"></button>
+            <button class="tc-btn" style="background:#ec4899" onmousedown="event.preventDefault(); rteColor('#ec4899')" title="Pink"></button>
+            <button class="tc-btn" style="background:#ef4444" onmousedown="event.preventDefault(); rteColor('#ef4444')" title="Red"></button>
+            <button class="tc-btn" style="background:#f97316" onmousedown="event.preventDefault(); rteColor('#f97316')" title="Orange"></button>
+            <button class="tc-btn" style="background:#ca8a04" onmousedown="event.preventDefault(); rteColor('#ca8a04')" title="Yellow"></button>
+            <button class="tc-btn" style="background:#16a34a" onmousedown="event.preventDefault(); rteColor('#16a34a')" title="Green"></button>
+            <button class="tc-btn" style="background:#2563eb" onmousedown="event.preventDefault(); rteColor('#2563eb')" title="Blue"></button>
+            <button class="tc-btn" style="background:#1e1b4b" onmousedown="event.preventDefault(); rteColor('#1e1b4b')" title="Dark"></button>
+          </div>
+          <!-- Highlight colors -->
+          <div class="rte-divider"></div>
+          <div class="rte-group rte-colors">
+            <span class="rte-color-label rte-hl-label">H</span>
+            <button class="tc-btn hl-btn" style="background:#fef08a" onmousedown="event.preventDefault(); rteHighlight('#fef08a')" title="Yellow Highlight"></button>
+            <button class="tc-btn hl-btn" style="background:#fbcfe8" onmousedown="event.preventDefault(); rteHighlight('#fbcfe8')" title="Pink Highlight"></button>
+            <button class="tc-btn hl-btn" style="background:#a7f3d0" onmousedown="event.preventDefault(); rteHighlight('#a7f3d0')" title="Green Highlight"></button>
+            <button class="tc-btn hl-btn" style="background:#bfdbfe" onmousedown="event.preventDefault(); rteHighlight('#bfdbfe')" title="Blue Highlight"></button>
+          </div>
+        </div>
+
+        <!-- The editor — type directly here, WYSIWYG, no separate preview -->
+        <div class="rte-editor note-purple" id="noteEditor" contenteditable="true" spellcheck="true"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('noteModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveNote()">Save Note 💾</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Modal -->
+  <div class="modal-overlay" id="studyModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="studyModalTitle">New Study Entry 📚</h3>
+        <button class="modal-close" onclick="closeModal('studyModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="studyId" />
+        <input class="modal-input" type="text" id="studyTitle" placeholder="What did you study today?" />
+        <input class="modal-input" type="text" id="studySubject" placeholder="Subject / Course / Topic" />
+        <textarea class="modal-textarea" id="studyContent" placeholder="Write your notes, key takeaways, diagrams descriptions... 📝"></textarea>
+        <div class="image-upload-area" onclick="document.getElementById('studyImageInput').click()">
+          <i class="fa-solid fa-image"></i>
+          <p>Click to attach a diagram or image</p>
+          <input type="file" id="studyImageInput" accept="image/*" onchange="handleStudyImage(event)" hidden />
+        </div>
+        <div id="studyImagePreview" class="image-preview-wrap"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('studyModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveStudyEntry()">Save Entry 💾</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Task 📅</h3>
+        <button class="modal-close" onclick="closeModal('taskModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input class="modal-input" type="text" id="taskTitle" placeholder="Task / Assignment title..." />
+        <input class="modal-input" type="text" id="taskCourse" placeholder="Course / Category (optional)" />
+        <select class="modal-input" id="taskPriority">
+          <option value="medium">🟡 Medium Priority</option>
+          <option value="high">🔴 High Priority</option>
+          <option value="low">🟢 Low Priority</option>
+        </select>
+        <input class="modal-input" type="date" id="taskDue" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveTask()">Add Task ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reminder Modal -->
+  <div class="modal-overlay" id="reminderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>New Reminder 🔔</h3>
+        <button class="modal-close" onclick="closeModal('reminderModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input class="modal-input" type="text" id="reminderText" placeholder="What do you need to remember?" />
+        <input class="modal-input" type="datetime-local" id="reminderDateTime" />
+        <select class="modal-input" id="reminderPriority">
+          <option value="normal">🟡 Normal</option>
+          <option value="urgent">🔴 Urgent</option>
+          <option value="low">🟢 Low</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('reminderModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveReminder()">Save 🔔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reading Modal -->
+  <div class="modal-overlay" id="readingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add to Reading List 📖</h3>
+        <button class="modal-close" onclick="closeModal('readingModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input class="modal-input" type="text" id="readingTitle" placeholder="Title / Name" />
+        <input class="modal-input" type="url" id="readingUrl" placeholder="URL (optional)" />
+        <textarea class="modal-textarea short" id="readingNotes" placeholder="Why do you want to read this?"></textarea>
+        <select class="modal-input" id="readingType">
+          <option value="article">📄 Article</option>
+          <option value="book">📚 Book</option>
+          <option value="video">🎥 Video</option>
+          <option value="course">🎓 Course</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('readingModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveReading()">Save 📌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="modal-overlay" id="galleryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Artwork 🎨</h3>
+        <button class="modal-close" onclick="closeModal('galleryModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input class="modal-input" type="text" id="artTitle" placeholder="Title of your artwork" />
+        <select class="modal-input" id="artCategory">
+          <option value="crochet">🧶 Crochet</option>
+          <option value="painting">🎨 Painting</option>
+          <option value="mosaic">🪟 Mosaic</option>
+          <option value="embroidery">🪡 Embroidery</option>
+          <option value="other">✨ Other</option>
+        </select>
+        <textarea class="modal-textarea short" id="artDescription" placeholder="Describe this piece..."></textarea>
+        <div class="image-upload-area" onclick="document.getElementById('artImageInput').click()">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <p>Click to upload your artwork image</p>
+          <input type="file" id="artImageInput" accept="image/*" onchange="handleArtImage(event)" hidden />
+        </div>
+        <div id="artImagePreview" class="image-preview-wrap"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('galleryModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveArtwork()">Add to Gallery 🖼️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Delete Item?</h3>
+        <button class="modal-close" onclick="closeModal('confirmModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete this? This cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('confirmModal')">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

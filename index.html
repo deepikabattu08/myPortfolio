@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Deepu's Space" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <title>Deepu's Space — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <!-- Floating decorative elements -->
+  <div class="decoration decoration-1"><i class="fa-regular fa-comment"></i></div>
+  <div class="decoration decoration-2"><i class="fa-solid fa-lock"></i></div>
+  <div class="decoration decoration-3"><i class="fa-solid fa-check"></i></div>
+  <div class="decoration decoration-4">✦</div>
+  <div class="decoration decoration-5">✦</div>
+  <div class="decoration decoration-6">✦</div>
+
+  <!-- Plants -->
+  <div class="plant plant-left">🌿</div>
+  <div class="plant plant-right">🌿</div>
+
+  <div class="login-wrapper">
+    <!-- Avatar -->
+    <div class="avatar-section">
+      <div class="avatar-bubble">
+        <span class="avatar-emoji">👩🏻‍💻</span>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+      <h1 class="login-title">Welcome Back!</h1>
+      <p class="login-subtitle">Login to your personal space</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <i class="fa-regular fa-user input-icon"></i>
+          <input type="text" id="username" placeholder="Username / Email" autocomplete="username" />
+        </div>
+
+        <div class="input-group">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="password" placeholder="Password" autocomplete="current-password" />
+          <button type="button" class="toggle-pw" onclick="togglePassword()">
+            <i class="fa-regular fa-eye-slash" id="eyeIcon"></i>
+          </button>
+        </div>
+
+        <div class="forgot-row">
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+        </button>
+      </form>
+
+      <div class="divider"><span>or enter as</span></div>
+
+      <button class="btn-guest" onclick="enterAsGuest()">
+        <i class="fa-solid fa-door-open"></i> Enter as Deepu (Guest)
+      </button>
+
+      <p class="signup-link">New here? <a href="#" onclick="enterAsGuest()">Create your space</a></p>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      if (user && pass) {
+        localStorage.setItem('deepu_logged_in', 'true');
+        localStorage.setItem('deepu_name', user || 'Deepu');
+        window.location.href = 'dashboard.html';
+      }
+    }
+
+    function enterAsGuest() {
+      localStorage.setItem('deepu_logged_in', 'true');
+      localStorage.setItem('deepu_name', 'Deepu');
+      window.location.href = 'dashboard.html';
+    }
+
+    function togglePassword() {
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.className = 'fa-regular fa-eye';
+      } else {
+        pw.type = 'password';
+        icon.className = 'fa-regular fa-eye-slash';
+      }
+    }
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
